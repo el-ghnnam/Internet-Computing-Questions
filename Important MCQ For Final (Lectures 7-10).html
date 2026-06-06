@@ -1,0 +1,1372 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>IOT438 · Cloud & Web Services · 120 Interactive MCQs</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background: #f1f5f9;
+        color: #0a1c2f;
+        padding: 2rem 1.5rem;
+      }
+
+      .container {
+        max-width: 1300px;
+        margin: 0 auto;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+      }
+
+      .header h1 {
+        font-size: 2.3rem;
+        background: linear-gradient(135deg, #0b3b5f, #1b6b8f);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+
+      .header p {
+        color: #2c5282;
+        margin-top: 0.5rem;
+        font-weight: 500;
+      }
+
+      .stats {
+        background: #e2e8f0;
+        display: inline-block;
+        padding: 0.3rem 1.2rem;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-top: 1rem;
+      }
+
+      .lecture-card {
+        background: white;
+        border-radius: 1.8rem;
+        box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 3rem;
+        overflow: hidden;
+      }
+
+      .lecture-header {
+        background: #0f2b3d;
+        padding: 1.2rem 2rem;
+        color: white;
+      }
+
+      .lecture-header h2 {
+        font-size: 1.7rem;
+        font-weight: 600;
+        letter-spacing: -0.3px;
+      }
+
+      .lecture-header .sub {
+        font-size: 0.85rem;
+        opacity: 0.8;
+        font-family: monospace;
+        margin-top: 0.25rem;
+      }
+
+      .mcq-grid {
+        padding: 1.8rem 2rem 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+
+      .question-box {
+        border: 1px solid #e2edf7;
+        border-radius: 1.2rem;
+        background: #ffffff;
+        transition: box-shadow 0.2s;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      }
+
+      .question-text {
+        padding: 1rem 1.5rem;
+        background: #f9fcff;
+        border-radius: 1.2rem 1.2rem 0 0;
+        font-weight: 700;
+        font-size: 1rem;
+        color: #0b3b5f;
+        border-bottom: 1px solid #e9f0f5;
+        display: flex;
+        align-items: baseline;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+
+      .q-num {
+        background: #1f6392;
+        color: white;
+        width: 30px;
+        height: 30px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 30px;
+        font-size: 0.75rem;
+        font-weight: bold;
+        flex-shrink: 0;
+      }
+
+      .choices-area {
+        padding: 1rem 1.5rem 1.2rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      .choice {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 0.6rem 1rem;
+        border-radius: 14px;
+        background: #fefefe;
+        border: 1px solid #e9edf2;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        font-size: 0.92rem;
+      }
+
+      .choice:hover {
+        background: #f1f9fe;
+        border-color: #bdd4e7;
+        transform: translateX(3px);
+      }
+
+      .choice-letter {
+        font-weight: 800;
+        color: #2c5282;
+        min-width: 28px;
+        font-size: 0.9rem;
+      }
+
+      .choice-text {
+        color: #1e2f3e;
+        line-height: 1.4;
+      }
+
+      /* feedback styles */
+      .choice-correct {
+        background: #dcfce7 !important;
+        border-color: #2b9348 !important;
+        box-shadow: 0 0 0 1px #2b9348;
+      }
+
+      .choice-correct .choice-text {
+        color: #14532d;
+        font-weight: 600;
+      }
+
+      .choice-wrong {
+        background: #fee2e2 !important;
+        border-color: #dc2626 !important;
+        text-decoration: line-through;
+        opacity: 0.9;
+      }
+
+      .choice-wrong .choice-text {
+        color: #991b1b;
+      }
+
+      .correct-answer-hint {
+        margin-top: 8px;
+        font-size: 0.75rem;
+        color: #15803d;
+        font-weight: 500;
+        padding-left: 2.3rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .feedback-status {
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-left: auto;
+      }
+
+      .question-answered .choice {
+        cursor: default;
+        opacity: 0.9;
+      }
+
+      .question-answered .choice:hover {
+        transform: none;
+        background: inherit;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 2rem;
+        padding: 1rem;
+        font-size: 0.8rem;
+        color: #4a627a;
+        border-top: 1px solid #cbdcec;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>☁️ IOT438 · Cloud Computing & Web Services</h1>
+        <p>
+          120 exam-focused MCQs · Click on any answer choice — instant feedback
+          (green = correct, red = incorrect)
+        </p>
+        <div class="stats">
+          📚 4 lectures · 30 questions each · NIST · Virtualization · Serverless
+          · SOAP/REST
+        </div>
+      </div>
+
+      <!-- LECTURE 1 (Week 7) Cloud Computing I -->
+      <div class="lecture-card">
+        <div class="lecture-header">
+          <h2>📘 Lecture 1 — Cloud Computing I · Foundations</h2>
+          <div class="sub">
+            NIST definition · 5 characteristics · IaaS/PaaS/SaaS · Deployment
+            models · CapEx vs OpEx · AWS/Azure/GCP
+          </div>
+        </div>
+        <div class="mcq-grid" id="week7-mcq"></div>
+      </div>
+
+      <!-- LECTURE 2 (Week 8) Virtualization & Containers -->
+      <div class="lecture-card">
+        <div class="lecture-header">
+          <h2>
+            🐳 Lecture 2 — Cloud Computing II · Virtualization & Containers
+          </h2>
+          <div class="sub">
+            Hypervisors (Type1/2) · VMs vs Containers · Docker (build/ship/run)
+            · Kubernetes (pods, services, scaling)
+          </div>
+        </div>
+        <div class="mcq-grid" id="week8-mcq"></div>
+      </div>
+
+      <!-- LECTURE 3 (Week 9) Serverless, Security, Challenges -->
+      <div class="lecture-card">
+        <div class="lecture-header">
+          <h2>⚡ Lecture 3 — Cloud Computing III · Serverless & Security</h2>
+          <div class="sub">
+            AWS Lambda · Shared Responsibility · IAM/Zero Trust · Vendor lock-in
+            · Cost mgmt · Cloud-native 12-factor
+          </div>
+        </div>
+        <div class="mcq-grid" id="week9-mcq"></div>
+      </div>
+
+      <!-- LECTURE 4 (Week 10) Web Services SOAP/REST -->
+      <div class="lecture-card">
+        <div class="lecture-header">
+          <h2>🌐 Lecture 4 — Web Services · SOAP · REST · SOA & API Design</h2>
+          <div class="sub">
+            SOAP/WSDL/UDDI · REST constraints · HTTP methods · SOAP vs REST ·
+            API Gateway
+          </div>
+        </div>
+        <div class="mcq-grid" id="week10-mcq"></div>
+      </div>
+      <footer>
+        ✅ Click any choice: correct answer turns
+        <span style="color: #2b9348; font-weight: bold">green</span> & incorrect
+        turns <span style="color: #dc2626; font-weight: bold">red</span> +
+        correct option auto-highlighted.
+      </footer>
+    </div>
+
+    <script>
+      // --------------------------------------------------------------
+      // LECTURE 1 (Week 7) – 30 Questions
+      const week7 = [
+        {
+          q: "What is the average server utilization before cloud computing?",
+          choices: ["50–70%", "5–20%", "80–95%", "100%"],
+          correct: 1,
+        },
+        {
+          q: "Which NIST characteristic means resources can be provisioned automatically without human interaction?",
+          choices: [
+            "Broad Network Access",
+            "Resource Pooling",
+            "On-Demand Self-Service",
+            "Measured Service",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Which service model gives you the MOST control (OS + runtime + apps)?",
+          choices: ["SaaS", "PaaS", "IaaS", "FaaS"],
+          correct: 2,
+        },
+        {
+          q: "In the Pizza analogy, 'Eat in restaurant' represents which cloud model?",
+          choices: ["IaaS", "PaaS", "SaaS", "On-premises"],
+          correct: 2,
+        },
+        {
+          q: "Which cloud deployment model is used exclusively by a single organization?",
+          choices: ["Public", "Private", "Hybrid", "Community"],
+          correct: 1,
+        },
+        {
+          q: "Cloud Bursting is a feature of which deployment model?",
+          choices: [
+            "Public only",
+            "Private only",
+            "Hybrid Cloud",
+            "Community Cloud",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Which cloud provider has the largest market share (~32%) and invented EC2?",
+          choices: ["Azure", "Google Cloud", "AWS", "IBM Cloud"],
+          correct: 2,
+        },
+        {
+          q: "CapEx vs OpEx: Buying a physical server is ______, paying per hour for EC2 is ______.",
+          choices: ["OpEx, CapEx", "CapEx, OpEx", "CapEx, CapEx", "OpEx, OpEx"],
+          correct: 1,
+        },
+        {
+          q: "Which of the following is NOT one of NIST's 5 essential characteristics?",
+          choices: [
+            "Rapid Elasticity",
+            "Measured Service",
+            "Vertical Scaling Guarantee",
+            "Resource Pooling",
+          ],
+          correct: 2,
+        },
+        {
+          q: "In the Shared Responsibility Model for IaaS, who manages the Operating System?",
+          choices: ["Cloud Provider", "Customer", "Third-party", "Hypervisor"],
+          correct: 1,
+        },
+        {
+          q: "Which deployment model shares infrastructure among several organizations with common concerns (e.g. government agencies)?",
+          choices: ["Public", "Private", "Community", "Hybrid"],
+          correct: 2,
+        },
+        {
+          q: "What does 'pay-as-you-go' primarily shift from CapEx to?",
+          choices: ["TaxEx", "OpEx", "NetEx", "StorageEx"],
+          correct: 1,
+        },
+        {
+          q: "Which characteristic means resources can scale out and in automatically based on demand?",
+          choices: [
+            "Broad Access",
+            "Measured Service",
+            "Rapid Elasticity",
+            "On-Demand",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Which is an example of SaaS?",
+          choices: ["AWS EC2", "Google App Engine", "Gmail", "Docker"],
+          correct: 2,
+        },
+        {
+          q: "In PaaS, what does the customer manage?",
+          choices: [
+            "Virtualization",
+            "Application code & data",
+            "Physical servers",
+            "Hypervisor",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which cloud service model is best for 'lift-and-shift' migration of legacy apps?",
+          choices: ["SaaS", "PaaS", "IaaS", "FaaS"],
+          correct: 2,
+        },
+        {
+          q: "Which cloud provider is known for best-in-class Kubernetes (GKE) and AI/ML?",
+          choices: ["AWS", "Azure", "Google Cloud", "Alibaba"],
+          correct: 2,
+        },
+        {
+          q: "Community Cloud cost is typically:",
+          choices: [
+            "Highest CapEx",
+            "Pay-as-you-go (lowest)",
+            "Shared among members → moderate",
+            "Free",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Which of the following is an advantage of Private Cloud?",
+          choices: [
+            "Unlimited scalability",
+            "Full control and compliance",
+            "Lowest cost",
+            "No maintenance",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Netflix uses which public cloud provider for its streaming platform?",
+          choices: ["Azure", "Google Cloud", "AWS", "IBM"],
+          correct: 2,
+        },
+        {
+          q: "In the NIST definition, 'ubiquitous' means:",
+          choices: [
+            "Expensive",
+            "Accessible anywhere",
+            "Highly secure",
+            "Manual only",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which deployment model offers the highest level of scalability?",
+          choices: ["Private", "Community", "Public Cloud", "Hybrid (fixed)"],
+          correct: 2,
+        },
+        {
+          q: "Which of the following is a real cloud challenge?",
+          choices: [
+            "No security risk",
+            "Infinite free scaling",
+            "Vendor lock-in",
+            "Zero latency",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Hybrid cloud connects:",
+          choices: [
+            "Two public clouds",
+            "Private cloud + Public cloud",
+            "Two private clouds",
+            "Community + SaaS",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which statement about CapEx is TRUE?",
+          choices: [
+            "Pay-as-you-go model",
+            "Upfront investment",
+            "Monthly billing",
+            "No depreciation",
+          ],
+          correct: 1,
+        },
+        {
+          q: "The main reason cloud computing reduces financial risk for startups:",
+          choices: [
+            "Free servers forever",
+            "No OpEx",
+            "No upfront hardware cost (OpEx model)",
+            "Guaranteed profit",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Which service model provides managed databases and auto-scaling without managing OS?",
+          choices: ["IaaS", "PaaS", "On-prem", "Colocation"],
+          correct: 1,
+        },
+        {
+          q: "Example of PaaS:",
+          choices: ["Office 365", "AWS EC2", "Heroku", "Gmail"],
+          correct: 2,
+        },
+        {
+          q: "Which is a DISadvantage of Public Cloud?",
+          choices: [
+            "Full hardware control",
+            "Data sovereignty concerns",
+            "No vendor lock-in",
+            "High upfront cost",
+          ],
+          correct: 1,
+        },
+        {
+          q: "The 5 essential characteristics include all EXCEPT:",
+          choices: [
+            "Broad network access",
+            "Single tenancy required",
+            "Measured service",
+            "On-demand self-service",
+          ],
+          correct: 1,
+        },
+      ];
+
+      // LECTURE 2 (Week 8) – Virtualization, containers, docker, k8s
+      const week8 = [
+        {
+          q: "Type 1 Hypervisor runs:",
+          choices: [
+            "On top of Host OS",
+            "Directly on physical hardware (bare-metal)",
+            "Inside a container",
+            "As a user application",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which is an example of Type 2 Hypervisor?",
+          choices: ["VMware ESXi", "Microsoft Hyper-V", "VirtualBox", "KVM"],
+          correct: 2,
+        },
+        {
+          q: "Main advantage of containers over VMs?",
+          choices: [
+            "Stronger isolation",
+            "Full OS per container",
+            "Lightweight and faster startup",
+            "Requires hypervisor",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Which component in Docker architecture manages images, containers, and networks?",
+          choices: [
+            "Docker Client",
+            "Docker Daemon (dockerd)",
+            "Docker Registry",
+            "Docker Compose",
+          ],
+          correct: 1,
+        },
+        {
+          q: "What is the purpose of a Dockerfile?",
+          choices: [
+            "Run containers",
+            "Define instructions to build a Docker image",
+            "Orchestrate containers",
+            "Manage volumes",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which Kubernetes object provides a stable network endpoint for a set of pods?",
+          choices: ["Pod", "Deployment", "Service", "Namespace"],
+          correct: 2,
+        },
+        {
+          q: "Which command builds a Docker image from a Dockerfile?",
+          choices: [
+            "docker run",
+            "docker build -t myapp .",
+            "docker compose up",
+            "docker pull",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Kubernetes Self-Healing means:",
+          choices: [
+            "Manual restart",
+            "Automatically replaces failed containers",
+            "No downtime",
+            "Pods never crash",
+          ],
+          correct: 1,
+        },
+        {
+          q: "What is a Pod in Kubernetes?",
+          choices: [
+            "A service",
+            "Smallest deployable unit (container wrapper)",
+            "A volume type",
+            "A cluster of nodes",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which Docker network type shares host's network stack (best performance)?",
+          choices: ["bridge", "host", "none", "overlay"],
+          correct: 1,
+        },
+        {
+          q: "VM startup time typically takes:",
+          choices: [
+            "Milliseconds",
+            "Seconds (process start)",
+            "Minutes (full OS boot)",
+            "Hours",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Which statement is true about containers?",
+          choices: [
+            "Each container has its own full OS",
+            "Containers share host OS kernel",
+            "Containers are slower than VMs",
+            "Containers cannot be ported",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which Kubernetes component stores the cluster state?",
+          choices: ["API Server", "etcd", "Scheduler", "kubelet"],
+          correct: 1,
+        },
+        {
+          q: "Docker Compose is used for:",
+          choices: [
+            "Single container apps",
+            "Multi-container applications",
+            "Container orchestration on multiple nodes",
+            "Building images only",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which hypervisor type is used in production data centers (AWS, Azure)?",
+          choices: [
+            "Type 2 only",
+            "Type 1 bare-metal",
+            "Hosted hypervisor",
+            "VirtualBox",
+          ],
+          correct: 1,
+        },
+        {
+          q: "What does a Kubernetes Deployment manage?",
+          choices: [
+            "Persistent volumes",
+            "ReplicaSet and rolling updates",
+            "Service discovery",
+            "Ingress",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Container size typically:",
+          choices: ["5-20 GB", "50-500 MB", "10-50 GB", "100+ GB"],
+          correct: 1,
+        },
+        {
+          q: "Which is a valid Docker command to run a container in detached mode?",
+          choices: [
+            "docker attach",
+            "docker run -d",
+            "docker exec",
+            "docker start -it",
+          ],
+          correct: 1,
+        },
+        {
+          q: "In Docker, which instruction sets the default command executed when container starts?",
+          choices: ["RUN", "CMD", "ENTRYPOINT", "ADD"],
+          correct: 1,
+        },
+        {
+          q: "Which is a key benefit of Kubernetes Rolling Updates?",
+          choices: [
+            "Zero downtime update",
+            "Higher latency",
+            "Manual rollback required",
+            "No health checks",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Which technology allows persistent storage for Docker containers beyond container lifecycle?",
+          choices: ["Volumes", "Bind mounts only", "tmpfs", "Docker networks"],
+          correct: 0,
+        },
+        {
+          q: "What is the role of kubelet?",
+          choices: [
+            "Master API",
+            "Agent on worker node ensuring pods run",
+            "Load balancer",
+            "Container runtime",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which statement correctly compares VMs and containers?",
+          choices: [
+            "VMs have weaker isolation",
+            "Containers require hypervisor",
+            "Containers have higher density (more per host)",
+            "VMs start faster",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Horizontal Pod Autoscaler in K8s scales based on:",
+          choices: [
+            "Pod name",
+            "CPU/Memory metrics",
+            "Node count",
+            "Manual command",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Docker Hub is:",
+          choices: [
+            "A container runtime",
+            "A registry for Docker images",
+            "An orchestration tool",
+            "A hypervisor",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which of the following is an orchestration platform?",
+          choices: [
+            "Docker Compose",
+            "Kubernetes",
+            "Docker Engine",
+            "VirtualBox",
+          ],
+          correct: 1,
+        },
+        {
+          q: "The 'writable layer' in Docker exists in:",
+          choices: [
+            "Image",
+            "Container (running instance)",
+            "Dockerfile",
+            "Registry",
+          ],
+          correct: 1,
+        },
+        {
+          q: "What is the default Docker network driver?",
+          choices: ["host", "none", "bridge", "macvlan"],
+          correct: 2,
+        },
+        {
+          q: "Which Kubernetes object is used to expose an application externally?",
+          choices: [
+            "Pod",
+            "Service (type LoadBalancer)",
+            "Deployment",
+            "ConfigMap",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which of these is a benefit of virtualization?",
+          choices: [
+            "1 app per physical server",
+            "Higher utilization and isolation",
+            "No hypervisor needed",
+            "Worse hardware ROI",
+          ],
+          correct: 1,
+        },
+      ];
+
+      // LECTURE 3 (Week 9) Serverless, security, challenges, cloud-native
+      const week9 = [
+        {
+          q: "AWS Lambda maximum execution timeout is:",
+          choices: ["5 minutes", "15 minutes", "1 hour", "Unlimited"],
+          correct: 1,
+        },
+        {
+          q: "What is 'cold start' in serverless?",
+          choices: [
+            "Server shutdown",
+            "Initial latency when function is invoked after idle",
+            "Database connection error",
+            "Billing freeze",
+          ],
+          correct: 1,
+        },
+        {
+          q: "According to CSA, which is responsible for ~70% of cloud data breaches?",
+          choices: [
+            "Insider threat",
+            "Misconfiguration",
+            "Account hijacking",
+            "Malware",
+          ],
+          correct: 1,
+        },
+        {
+          q: "In Shared Responsibility for IaaS, the cloud provider manages:",
+          choices: [
+            "Customer data",
+            "Applications",
+            "Hypervisor & hardware",
+            "Access policies",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Which principle means 'never trust, always verify'?",
+          choices: ["Least Privilege", "Zero Trust", "MFA", "SSO"],
+          correct: 1,
+        },
+        {
+          q: "Encryption of data while moving between client and server is called:",
+          choices: ["At rest", "In transit", "In use", "Client-side"],
+          correct: 1,
+        },
+        {
+          q: "Which is a mitigation for vendor lock-in?",
+          choices: [
+            "Use proprietary APIs",
+            "Containerization & open standards",
+            "Single cloud provider only",
+            "Long-term RI",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which cost factor often causes 'bill shock' in cloud?",
+          choices: [
+            "Compute on-demand",
+            "Data egress fees",
+            "Free tier",
+            "Reserved instances",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which 12-Factor App factor states 'store config in environment variables'?",
+          choices: [
+            "II Dependencies",
+            "III Config",
+            "VI Processes",
+            "X Dev/Prod Parity",
+          ],
+          correct: 1,
+        },
+        {
+          q: "GDPR primarily protects data of citizens in:",
+          choices: ["USA", "European Union", "China", "Brazil"],
+          correct: 1,
+        },
+        {
+          q: "FinOps refers to:",
+          choices: [
+            "Financial operations for cloud cost management",
+            "Serverless fintech",
+            "Security auditing",
+            "Database tuning",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Which is a serverless compute service from AWS?",
+          choices: [
+            "EC2",
+            "Lambda",
+            "Elastic Beanstalk",
+            "Fargate (container)",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Capital One 2019 breach happened due to:",
+          choices: [
+            "No MFA",
+            "Over-privileged IAM role and SSRF",
+            "Weak password",
+            "Physical theft",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which best describes FaaS?",
+          choices: [
+            "Full application hosting",
+            "Event-driven functions, scale to zero",
+            "Managed Kubernetes",
+            "Virtual machines",
+          ],
+          correct: 1,
+        },
+        {
+          q: "What does 'principle of least privilege' enforce?",
+          choices: [
+            "Admin access for all",
+            "Minimum permissions needed",
+            "No permissions",
+            "MFA only",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which factor of 12-factor app states 'strict separation of build and run stages'?",
+          choices: [
+            "V Build, release, run",
+            "III Config",
+            "IX Disposability",
+            "XII Admin processes",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Which is an example of Edge Computing?",
+          choices: [
+            "AWS Lambda@Edge",
+            "Central S3",
+            "EBS Volume",
+            "RDS Multi-AZ",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What does SLA 99.99% uptime translate to monthly downtime?",
+          choices: ["~43 min", "~4.38 minutes", "~8.77 hours", "~1 hour"],
+          correct: 1,
+        },
+        {
+          q: "Cloud-native microservices typically communicate via:",
+          choices: [
+            "Shared database",
+            "APIs / message brokers",
+            "File system",
+            "Same memory space",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which is a major cloud challenge related to legal data location?",
+          choices: [
+            "Data sovereignty",
+            "Cold start",
+            "Elasticity",
+            "Auto-scaling",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Reserved Instances discount compared to On-Demand can be up to:",
+          choices: ["20%", "50%", "72%", "95%"],
+          correct: 2,
+        },
+        {
+          q: "Which threat is prevented by MFA in 99.9% cases?",
+          choices: [
+            "Data leakage",
+            "Account hijacking",
+            "Misconfiguration",
+            "DDoS",
+          ],
+          correct: 1,
+        },
+        {
+          q: "What is the main goal of cloud-native architecture?",
+          choices: [
+            "Monolith deployment",
+            "Fully manual scaling",
+            "Resilience, scalability, agility",
+            "Single region only",
+          ],
+          correct: 2,
+        },
+        {
+          q: "API Gateway in microservices provides:",
+          choices: [
+            "Service registry",
+            "Single entry point, auth, rate limiting",
+            "Database proxy",
+            "Container runtime",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which incident showed 'supply chain attack via software update'?",
+          choices: ["Capital One", "SolarWinds", "Uber 2022", "Netflix outage"],
+          correct: 1,
+        },
+        {
+          q: "Which of the following is NOT a serverless benefit?",
+          choices: [
+            "Pay per execution",
+            "No infrastructure management",
+            "Guaranteed zero cold start",
+            "Auto-scaling",
+          ],
+          correct: 2,
+        },
+        {
+          q: "In cloud security, 'confidential computing' protects data:",
+          choices: [
+            "At rest",
+            "In transit",
+            "In use (while processed in memory)",
+            "On backup",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Which AWS service helps with cost optimization by identifying idle resources?",
+          choices: ["AWS Trusted Advisor", "CloudFront", "Route53", "WAF"],
+          correct: 0,
+        },
+        {
+          q: "What does 'Cloud-native' app do regarding state?",
+          choices: [
+            "Store session in memory",
+            "Stateless processes, state in external stores",
+            "Always keep state locally",
+            "No databases",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which is a valid cloud security best practice?",
+          choices: [
+            "Hardcode credentials",
+            "Disable logging",
+            "Enable MFA for all accounts",
+            "Open all security groups",
+          ],
+          correct: 2,
+        },
+      ];
+
+      // LECTURE 4 (Week 10) Web Services / SOAP / REST
+      const week10 = [
+        {
+          q: "Which web service protocol uses XML exclusively and has built-in WS-Security?",
+          choices: ["REST", "GraphQL", "SOAP", "gRPC"],
+          correct: 2,
+        },
+        {
+          q: "What does WSDL stand for?",
+          choices: [
+            "Web Service Description Language",
+            "Web Schema Definition Logic",
+            "Web Service Discovery Layer",
+            "Wide Service Description Language",
+          ],
+          correct: 0,
+        },
+        {
+          q: "In REST, which constraint mandates that each request contains all necessary info (no server session)?",
+          choices: [
+            "Cacheable",
+            "Stateless",
+            "Layered System",
+            "Client-Server",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which HTTP method is safe and idempotent for reading data?",
+          choices: ["POST", "PUT", "GET", "PATCH"],
+          correct: 2,
+        },
+        {
+          q: "HTTP status code 201 means:",
+          choices: ["OK", "Created", "Bad Request", "Not Found"],
+          correct: 1,
+        },
+        {
+          q: "Which SOAP component acts as a directory (Yellow Pages) for web services?",
+          choices: ["WSDL", "UDDI", "SOAP Header", "XML Schema"],
+          correct: 1,
+        },
+        {
+          q: "Which REST constraint requires that responses indicate cacheability?",
+          choices: [
+            "Uniform Interface",
+            "Cacheable",
+            "Stateless",
+            "Code on Demand",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which method is NOT idempotent?",
+          choices: ["PUT", "DELETE", "POST", "GET"],
+          correct: 2,
+        },
+        {
+          q: "API Gateway responsibilities include:",
+          choices: [
+            "Database replication",
+            "Authentication, rate limiting, routing",
+            "Container orchestration",
+            "Code compilation",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which is a valid RESTful URI design?",
+          choices: [
+            "/getUser/123",
+            "/users/123",
+            "/fetchUser?id=123",
+            "/user?id=123",
+          ],
+          correct: 1,
+        },
+        {
+          q: "SOAP message root element is:",
+          choices: ["<Body>", "<Envelope>", "<Header>", "<Fault>"],
+          correct: 1,
+        },
+        {
+          q: "REST architectural style was defined by:",
+          choices: [
+            "Tim Berners-Lee",
+            "Roy Fielding",
+            "Martin Fowler",
+            "Sam Newman",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which HTTP method is used to partially update a resource?",
+          choices: ["PUT", "PATCH", "POST", "DELETE"],
+          correct: 1,
+        },
+        {
+          q: "In HATEOAS, server provides:",
+          choices: [
+            "Only data",
+            "Links to related actions dynamically",
+            "Fixed endpoints",
+            "No navigation",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which is an example of SOAP API in real world?",
+          choices: [
+            "GitHub REST API",
+            "PayPal SOAP API",
+            "Stripe API",
+            "Twitter API",
+          ],
+          correct: 1,
+        },
+        {
+          q: "What does 'loose coupling' in SOA mean?",
+          choices: [
+            "Services tightly depend",
+            "Services are independent, changes isolated",
+            "Single database shared",
+            "Monolithic deployment",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which status code means 'Unauthorized' (authentication required)?",
+          choices: ["403", "401", "404", "400"],
+          correct: 1,
+        },
+        {
+          q: "GraphQL primary advantage over REST is:",
+          choices: [
+            "Binary format",
+            "Client specifies exact fields, no over-fetching",
+            "Only XML",
+            "No HTTP",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which component in SOA triangle publishes service to registry?",
+          choices: ["Consumer", "Provider", "Registry itself", "Load Balancer"],
+          correct: 1,
+        },
+        {
+          q: "RESTful service should be:",
+          choices: ["Stateful", "Stateless", "Session-aware", "State-bound"],
+          correct: 1,
+        },
+        {
+          q: "Which HTTP method is used to delete a resource?",
+          choices: ["REMOVE", "DELETE", "DESTROY", "ERASE"],
+          correct: 1,
+        },
+        {
+          q: "WSDL element defining operations (interface) is:",
+          choices: ["<types>", "<portType>", "<binding>", "<service>"],
+          correct: 1,
+        },
+        {
+          q: "Which is a constraint of Uniform Interface?",
+          choices: [
+            "Resource identification via URI",
+            "Stateful server",
+            "No caching",
+            "Single layer only",
+          ],
+          correct: 0,
+        },
+        {
+          q: "gRPC uses which data format for high performance?",
+          choices: ["JSON", "XML", "Protocol Buffers (protobuf)", "YAML"],
+          correct: 2,
+        },
+        {
+          q: "What is the main purpose of API Gateway security?",
+          choices: [
+            "Database backup",
+            "Rate limiting, authentication, request validation",
+            "Code deployment",
+            "Load balancing only",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which REST method should be used to replace entire resource?",
+          choices: ["POST", "PATCH", "PUT", "GET"],
+          correct: 2,
+        },
+        {
+          q: "SOAP is a ___ while REST is an ___",
+          choices: [
+            "Protocol, Architectural Style",
+            "Architecture, Protocol",
+            "Standard, Framework",
+            "Library, Tool",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Which HTTP header is commonly used for REST API authentication?",
+          choices: [
+            "Authorization: Bearer",
+            "X-Auth",
+            "Content-Type",
+            "Cookie",
+          ],
+          correct: 0,
+        },
+        {
+          q: "In REST, layered system constraint allows:",
+          choices: [
+            "Client knows exact server",
+            "Intermediaries like CDN, LB",
+            "No caching",
+            "Stateful communication",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which statement is TRUE about REST vs SOAP?",
+          choices: [
+            "SOAP is lightweight",
+            "REST is XML-only",
+            "REST is more popular for web/mobile APIs",
+            "SOAP uses JSON by default",
+          ],
+          correct: 2,
+        },
+      ];
+
+      function renderLecture(containerId, questions) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = "";
+        questions.forEach((item, idx) => {
+          const qNumber = idx + 1;
+          const box = document.createElement("div");
+          box.className = "question-box";
+          box.setAttribute("data-qid", `${containerId}-${idx}`);
+          let choicesHtml = "";
+          const letters = ["A", "B", "C", "D"];
+          item.choices.forEach((choice, cidx) => {
+            choicesHtml += `
+                    <div class="choice" data-choice-index="${cidx}">
+                        <span class="choice-letter">${letters[cidx]}</span>
+                        <span class="choice-text">${escapeHtml(choice)}</span>
+                    </div>
+                `;
+          });
+          box.innerHTML = `
+                <div class="question-text">
+                    <span class="q-num">${qNumber}</span>
+                    <span>${escapeHtml(item.q)}</span>
+                </div>
+                <div class="choices-area" id="choices-area-${containerId}-${idx}">
+                    ${choicesHtml}
+                </div>
+            `;
+          container.appendChild(box);
+          // attach click handlers after DOM insertion
+          const choicesDiv = box.querySelector(".choices-area");
+          const choiceElements = choicesDiv.querySelectorAll(".choice");
+          const correctIdx = item.correct;
+
+          const markAnswered = () => {
+            box.classList.add("question-answered");
+          };
+
+          choiceElements.forEach((choiceEl) => {
+            choiceEl.addEventListener("click", (e) => {
+              e.stopPropagation();
+              // if already answered, prevent further changes
+              if (box.classList.contains("question-answered")) return;
+              const selectedIdx = parseInt(
+                choiceEl.getAttribute("data-choice-index"),
+              );
+              // highlight correct answer automatically (green)
+              choiceElements.forEach((el, idx) => {
+                if (idx === correctIdx) {
+                  el.classList.add("choice-correct");
+                }
+              });
+              if (selectedIdx === correctIdx) {
+                // user clicked correct
+                choiceEl.classList.add("choice-correct");
+              } else {
+                // user wrong: mark this red
+                choiceEl.classList.add("choice-wrong");
+              }
+              // mark question as answered (disable further clicks)
+              markAnswered();
+            });
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function (m) {
+          if (m === "&") return "&amp;";
+          if (m === "<") return "&lt;";
+          if (m === ">") return "&gt;";
+          return m;
+        });
+      }
+
+      renderLecture("week7-mcq", week7);
+      renderLecture("week8-mcq", week8);
+      renderLecture("week9-mcq", week9);
+      renderLecture("week10-mcq", week10);
+    </script>
+  </body>
+</html>
