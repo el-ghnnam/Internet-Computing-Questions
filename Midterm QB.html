@@ -1,0 +1,1436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>Internet Computing · Midterm + True/False · 180 Questions</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background: #f1f5f9;
+        color: #0a1c2f;
+        padding: 2rem 1.5rem;
+      }
+
+      .container {
+        max-width: 1300px;
+        margin: 0 auto;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .header h1 {
+        font-size: 2.2rem;
+        background: linear-gradient(135deg, #0b3b5f, #1b6b8f);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+
+      .header p {
+        color: #2c5282;
+        margin-top: 0.3rem;
+      }
+
+      .stats {
+        background: #e2e8f0;
+        display: inline-block;
+        padding: 0.3rem 1.2rem;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-top: 0.5rem;
+      }
+
+      .lecture-card {
+        background: white;
+        border-radius: 1.8rem;
+        box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 3rem;
+        overflow: hidden;
+      }
+
+      .lecture-header {
+        background: #0f2b3d;
+        padding: 1rem 2rem;
+        color: white;
+      }
+
+      .lecture-header h2 {
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+
+      .lecture-header .sub {
+        font-size: 0.8rem;
+        opacity: 0.8;
+        font-family: monospace;
+        margin-top: 0.2rem;
+      }
+
+      .mcq-grid {
+        padding: 1.5rem 2rem 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      /* question card */
+      .question-box {
+        border: 1px solid #e2edf7;
+        border-radius: 1.2rem;
+        background: #ffffff;
+        transition: box-shadow 0.2s;
+      }
+
+      .question-text {
+        padding: 0.9rem 1.5rem;
+        background: #f9fcff;
+        border-radius: 1.2rem 1.2rem 0 0;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: #0b3b5f;
+        border-bottom: 1px solid #e9f0f5;
+        display: flex;
+        align-items: baseline;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+
+      .q-num {
+        background: #1f6392;
+        color: white;
+        width: 32px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 30px;
+        font-size: 0.7rem;
+        font-weight: bold;
+        flex-shrink: 0;
+      }
+
+      .choices-area {
+        padding: 0.9rem 1.5rem 1rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      /* tf choice style */
+      .tf-choice {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1.2rem;
+        border-radius: 40px;
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        cursor: pointer;
+        transition: all 0.15s;
+        font-weight: 500;
+      }
+
+      .tf-choice:hover {
+        background: #e2e8f0;
+        transform: translateY(-1px);
+      }
+
+      .tf-letter {
+        font-weight: 800;
+        font-size: 0.9rem;
+      }
+
+      /* multiple choice style (existing) */
+      .choice {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 0.5rem 1rem;
+        border-radius: 14px;
+        background: #fefefe;
+        border: 1px solid #e9edf2;
+        cursor: pointer;
+        transition: 0.1s;
+        width: auto;
+        min-width: 160px;
+      }
+
+      .choice:hover {
+        background: #f1f9fe;
+        border-color: #bdd4e7;
+      }
+
+      .choice-letter {
+        font-weight: 800;
+        color: #2c5282;
+      }
+
+      /* correct/wrong highlights */
+      .choice-correct,
+      .tf-correct {
+        background: #dcfce7 !important;
+        border-color: #2b9348 !important;
+        box-shadow: 0 0 0 1px #2b9348;
+      }
+
+      .choice-wrong,
+      .tf-wrong {
+        background: #fee2e2 !important;
+        border-color: #dc2626 !important;
+        text-decoration: line-through;
+      }
+
+      .question-answered .choice,
+      .question-answered .tf-choice {
+        cursor: default;
+        opacity: 0.9;
+      }
+
+      .question-answered .choice:hover,
+      .question-answered .tf-choice:hover {
+        transform: none;
+        background: inherit;
+      }
+
+      .signature-corner {
+        position: fixed;
+        bottom: 18px;
+        right: 22px;
+        font-size: 0.95rem;
+        font-family: "Playfair Display", "Georgia", "Times New Roman", serif;
+        font-style: italic;
+        font-weight: 500;
+        color: #8ba0bc;
+        letter-spacing: 0.5px;
+        pointer-events: none;
+        z-index: 1000;
+        transition: all 0.2s ease;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 2rem;
+        padding: 1rem;
+        font-size: 0.8rem;
+        color: #4a627a;
+        border-top: 1px solid #cbdcec;
+      }
+
+      .footer-note {
+        text-align: center;
+        margin-top: 40px;
+        padding: 20px 0;
+
+        font-family: "Amiri", "Cairo", serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        font-style: italic;
+
+        color: #2563eb;
+        background: linear-gradient(90deg, #2563eb, #7c3aed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+
+        letter-spacing: 1px;
+        line-height: 1.8;
+
+        text-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🌐 Internet Computing · Midterm Question Bank</h1>
+        <p>
+          Lectures 1–6 | 90 MCQs + 90 True/False | Click any answer → instant
+          feedback (green ✓ / red ✗)
+        </p>
+        <div class="stats">
+          📚 180 total questions · Midterm prep · OGSA · P2P · HTTP · Grid ·
+          Distributed Systems
+        </div>
+      </div>
+
+      <!-- SECTION 1: Multiple Choice (90 questions) -->
+      <div class="lecture-card">
+        <div class="lecture-header">
+          <h2>📖 Part 1 · Multiple Choice (Lectures 1–6)</h2>
+          <div class="sub">
+            Internet paradigms · HTTP/URL · distributed challenges · RPC ·
+            resource sharing · Grid & OGSA
+          </div>
+        </div>
+        <div class="mcq-grid" id="midterm-mcq"></div>
+      </div>
+
+      <!-- SECTION 2: True/False (90 statements) -->
+      <div class="lecture-card">
+        <div class="lecture-header">
+          <h2>✅ Part 2 · True / False (Lectures 1–6)</h2>
+          <div class="sub">
+            90 conceptual statements — click True or False, correct answer
+            appears in green
+          </div>
+        </div>
+        <div class="mcq-grid" id="truefalse-mcq"></div>
+      </div>
+
+      <footer class="footer-note">
+        Best Wishes for Your Exam — May Your Hard Work Bring You Great Success,
+        Insha'Allah.
+      </footer>
+    </div>
+
+    <div class="signature-corner">ghnnam</div>
+
+    <script>
+      // --------------------------------------------------------------
+      // PART 1: 90 MCQs (from previous midterm, verified answers)
+      // --------------------------------------------------------------
+      const midtermQuestions = [
+        {
+          q: "What is the main focus of Internet Computing?",
+          choices: [
+            "User interfaces",
+            "Local computation",
+            "Hardware management",
+            "Service interaction",
+          ],
+          correct: 3,
+        },
+        {
+          q: "Which of the following represents a Centralized Computing model?",
+          choices: [
+            "Client-server",
+            "Peer-to-peer",
+            "Mainframe",
+            "Distributed",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Which is NOT an advantage of the Client-Server model?",
+          choices: [
+            "Scalability",
+            "Resource sharing",
+            "Centralized management",
+            "Security control",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What does Distributed Computing refer to?",
+          choices: [
+            "Running the same program multiple times",
+            "Centralized server management",
+            "Sharing computation across multiple independent nodes",
+            "Single-threaded processing",
+          ],
+          correct: 2,
+        },
+        {
+          q: "What is the difference between Internet Computing and Web Programming?",
+          choices: [
+            "Internet computing focuses on service interaction",
+            "Web programming uses HTTP only",
+            "Internet computing is limited to LAN",
+            "Web programming includes distributed computing",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Which of the following is a paradigm of Internet Computing?",
+          choices: [
+            "Mainframe-only",
+            "Batch processing",
+            "Local execution",
+            "Service-Oriented Computing",
+          ],
+          correct: 3,
+        },
+        {
+          q: "Which of the following is an advantage of the Client-Server model?",
+          choices: [
+            "High fault tolerance",
+            "Decentralized control",
+            "Centralized security",
+            "Peer-to-peer sharing",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Which of the following is a challenge of Internet Computing?",
+          choices: [
+            "Low CPU usage",
+            "Single-user limitation",
+            "No network communication",
+            "Scalability",
+          ],
+          correct: 3,
+        },
+        {
+          q: "HTTP operates at which layer of the Internet Protocol Stack?",
+          choices: ["Application", "Network", "Transport", "Data Link"],
+          correct: 0,
+        },
+        {
+          q: "The nature of HTTP is:",
+          choices: ["Stateful", "Encrypted", "Stateless", "Peer-to-peer"],
+          correct: 2,
+        },
+        {
+          q: "Using the Web as Middleware allows:",
+          choices: [
+            "Ignoring client requests",
+            "Automatic hardware management",
+            "Local computation only",
+            "Hiding system differences and integrating services",
+          ],
+          correct: 3,
+        },
+        {
+          q: "Which is a feature of Distributed Computing?",
+          choices: [
+            "Single point of execution",
+            "Local-only resource use",
+            "Guaranteed global clock",
+            "Coordination via explicit communication",
+          ],
+          correct: 3,
+        },
+        {
+          q: "Which of the following is NOT part of the Internet Protocol Stack?",
+          choices: ["Application", "Transport", "SQL", "Network"],
+          correct: 2,
+        },
+        {
+          q: "Which describes synchronous communication?",
+          choices: [
+            "Asynchronous requests",
+            "Sender waits for receiver response",
+            "Parallel execution",
+            "Non-blocking messages",
+          ],
+          correct: 1,
+        },
+        {
+          q: "HTTP became the standard because it is:",
+          choices: [
+            "Simple and firewall-friendly",
+            "Encrypted by default",
+            "Peer-to-peer only",
+            "Hardware dependent",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Which is a key role of the Web as a communication infrastructure?",
+          choices: [
+            "Only for user-to-user messaging",
+            "Local file access",
+            "Enables system-to-system communication",
+            "Hardware management",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Which characteristic is NOT typical of distributed systems?",
+          choices: [
+            "Independent nodes",
+            "Single shared memory",
+            "Message passing",
+            "Multiple failures possible",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which is a common network issue affecting distributed systems?",
+          choices: [
+            "Infinite bandwidth",
+            "Instant response",
+            "Guaranteed delivery",
+            "Latency and packet loss",
+          ],
+          correct: 3,
+        },
+        {
+          q: "What distinguishes message-based communication from byte stream?",
+          choices: [
+            "Structured messages with clear boundaries",
+            "Only works on LAN",
+            "No semantics at all",
+            "Same as remote procedure call",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Which of the following is part of the high-level Web protocol stack?",
+          choices: [
+            "Physical layer",
+            "Data link layer",
+            "Application layer",
+            "Hardware interface",
+          ],
+          correct: 2,
+        },
+        {
+          q: "What is the primary function of DNS?",
+          choices: [
+            "Provide encrypted channels",
+            "Map human-readable names to IP addresses",
+            "Deliver HTTP responses",
+            "Control hardware resources",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which statement about URL is correct?",
+          choices: [
+            "Only identifies servers",
+            "Does not specify protocol",
+            "Cannot include resource location",
+            "Identifies a resource and access mechanism",
+          ],
+          correct: 3,
+        },
+        {
+          q: "HTTP is considered which type of protocol?",
+          choices: [
+            "Stateless",
+            "Connection-oriented by default",
+            "Hardware-level",
+            "Peer-to-peer",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Which is TRUE about TCP and HTTP responsibilities?",
+          choices: [
+            "HTTP handles packet delivery",
+            "TCP handles service semantics",
+            "TCP ensures reliable delivery; HTTP defines request/response semantics",
+            "HTTP provides routing",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Who initiates communication in the classic Client–Server model?",
+          choices: ["Client", "Server", "Peer nodes", "Middleware"],
+          correct: 0,
+        },
+        {
+          q: "Stateless interaction allows:",
+          choices: [
+            "Server to remember all client states",
+            "Only sequential processing",
+            "Single-threaded execution",
+            "Clients continue without waiting for server state",
+          ],
+          correct: 3,
+        },
+        {
+          q: "Loose coupling in Web philosophy means:",
+          choices: [
+            "Clients know server internals",
+            "Clients and servers interact via well-defined interfaces without internal knowledge",
+            "Tight hardware dependency",
+            "Single-thread execution",
+          ],
+          correct: 1,
+        },
+        {
+          q: "In resource-oriented design, servers expose:",
+          choices: [
+            "Resources identified by URIs",
+            "Only hardware details",
+            "CPU cores",
+            "Local disk state",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Which HTTP method is used to remove a resource?",
+          choices: ["GET", "POST", "PUT", "DELETE"],
+          correct: 3,
+        },
+        {
+          q: "A 5xx HTTP response indicates:",
+          choices: [
+            "Client error",
+            "Server error",
+            "Successful request",
+            "Redirection",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Why do traditional system assumptions fail at Internet scale?",
+          choices: [
+            "Networks are faster",
+            "Hardware is homogeneous",
+            "Nodes are unreliable, distributed, and asynchronous",
+            "Only a few users exist",
+          ],
+          correct: 2,
+        },
+        {
+          q: "What is the main implication of no shared memory in Internet systems?",
+          choices: [
+            "Global clock is reliable",
+            "Messages are unnecessary",
+            "All communication must be explicit via messages",
+            "Local computation is impossible",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Why can't timestamps define a global ordering of events?",
+          choices: [
+            "All clocks are perfectly synchronized",
+            "Clock drift and network latency make ordering unreliable",
+            "Timestamps are never used",
+            "Only one node executes at a time",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which statement best explains why the network is considered unreliable?",
+          choices: [
+            "It always delivers messages instantly",
+            "Packets cannot be lost",
+            "Messages can be delayed, dropped, or reordered",
+            "Latency is zero",
+          ],
+          correct: 2,
+        },
+        {
+          q: "What makes partial failures dangerous in distributed systems?",
+          choices: [
+            "All nodes fail simultaneously",
+            "Nodes never fail",
+            "Some nodes fail while others continue, causing inconsistent views",
+            "It simplifies coordination",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Why do synchronous request–response models fail to scale on the Internet?",
+          choices: [
+            "They use too little bandwidth",
+            "Blocking calls tie up resources and cause delays",
+            "They are always asynchronous",
+            "They are stateless",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which abstraction fails first at Internet scale and why?",
+          choices: [
+            "Stateless services",
+            "Remote Procedure Calls (RPC) hiding network uncertainty",
+            "Messaging queues",
+            "Resource replication",
+          ],
+          correct: 1,
+        },
+        {
+          q: "What dominates the cost in Internet-scale systems compared to traditional computing?",
+          choices: [
+            "Disk access",
+            "CPU instructions",
+            "Network communication and latency",
+            "Memory usage",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Why is idempotency mandatory in Internet Computing systems?",
+          choices: [
+            "To reduce CPU usage",
+            "To prevent hardware failures",
+            "To ensure safe retries and correctness despite duplicate requests",
+            "To guarantee synchronous execution",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Why are Internet Computing constraints considered unavoidable?",
+          choices: [
+            "Because of perfect networks",
+            "Because only small-scale systems exist",
+            "Due to large-scale, heterogeneous, unreliable nodes",
+            "Because shared memory is available",
+          ],
+          correct: 2,
+        },
+        {
+          q: "What shift occurs in Internet Computing compared to traditional computing?",
+          choices: [
+            "From message exchange to local execution",
+            "From distributed to centralized execution",
+            "From unreliable to reliable hardware",
+            "From remote execution to asynchronous message-based communication",
+          ],
+          correct: 3,
+        },
+        {
+          q: "Why do Internet systems assume failures will occur?",
+          choices: [
+            "To design for resilience and reliability",
+            "Because no node ever fails",
+            "Because networks are perfect",
+            "To reduce redundancy",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Why is coordination avoided in large-scale Internet systems?",
+          choices: [
+            "It improves security",
+            "Coordination is expensive and reduces scalability",
+            "It guarantees synchronous execution",
+            "It ensures global clock accuracy",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which is a difference between traditional and Internet computing?",
+          choices: [
+            "Traditional systems are more scalable",
+            "Internet computing has centralized control",
+            "Traditional computing is asynchronous",
+            "Internet computing must handle unreliable, distributed nodes",
+          ],
+          correct: 3,
+        },
+        {
+          q: "Horizontal scaling is primarily achieved through:",
+          choices: [
+            "Faster CPU cores",
+            "Adding more independent nodes/resources",
+            "Increasing memory size",
+            "Reducing network traffic",
+          ],
+          correct: 1,
+        },
+        {
+          q: "What fundamentally distinguishes distributed execution from local execution?",
+          choices: [
+            "Single-threaded execution",
+            "Shared memory only",
+            "Execution across multiple independent nodes with explicit communication",
+            "Local-only CPU use",
+          ],
+          correct: 2,
+        },
+        {
+          q: "In a distributed system, what replaces implicit control flow of a local program?",
+          choices: [
+            "Central scheduler",
+            "Explicit message passing",
+            "Global clock",
+            "Automatic memory sharing",
+          ],
+          correct: 1,
+        },
+        {
+          q: "What is actually distributed in distributed computing?",
+          choices: [
+            "Hardware only",
+            "Network topology",
+            "Clock synchronization",
+            "Responsibility for computation and state among multiple nodes",
+          ],
+          correct: 3,
+        },
+        {
+          q: "Why is a remote interaction fundamentally different from a local function call?",
+          choices: [
+            "It is faster",
+            "It uses shared memory",
+            "It is asynchronous, slower, and failure-prone",
+            "It always guarantees delivery",
+          ],
+          correct: 2,
+        },
+        {
+          q: "What design implication follows from losing implicit guarantees in distributed execution?",
+          choices: [
+            "Nothing changes",
+            "Correctness must be ensured via explicit contracts and coordination",
+            "Local execution is faster",
+            "Global clock is reliable",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Why is IPC considered a core problem in distributed systems?",
+          choices: [
+            "All coordination happens via communication",
+            "Processes share memory automatically",
+            "Nodes never fail",
+            "It is optional",
+          ],
+          correct: 0,
+        },
+        {
+          q: "How does communication differ between local and distributed execution?",
+          choices: [
+            "No differences",
+            "Communication is explicit, may be unreliable, and defines program behavior",
+            "Distributed execution never uses messages",
+            "Local execution uses TCP",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Choosing an IPC mechanism is equivalent to choosing:",
+          choices: [
+            "Only CPU allocation",
+            "Memory layout",
+            "The semantics and guarantees of communication between processes",
+            "Disk type",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Which IPC property affects how long a process waits before assuming uncertainty?",
+          choices: [
+            "Message size",
+            "Network protocol",
+            "CPU speed",
+            "Timeout and blocking semantics",
+          ],
+          correct: 3,
+        },
+        {
+          q: "What role do Internet protocols like TCP/UDP play in IPC?",
+          choices: [
+            "Guarantee local memory consistency",
+            "Provide high-level application logic",
+            "Provide transport-level communication primitives",
+            "Manage computation scheduling",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Which statement best describes a socket?",
+          choices: [
+            "Physical network interface",
+            "A remote server only",
+            "A protocol standard",
+            "An endpoint identified by IP and port",
+          ],
+          correct: 3,
+        },
+        {
+          q: "What is a defining property of UDP communication?",
+          choices: [
+            "Reliable, ordered delivery",
+            "Connection-oriented",
+            "Guarantees message boundaries and sequencing",
+            "Unreliable, unordered, low-overhead transport",
+          ],
+          correct: 3,
+        },
+        {
+          q: "Why is TCP often misunderstood by developers?",
+          choices: [
+            "It is stateless",
+            "It is unreliable",
+            "It provides reliable, ordered byte streams but not message boundaries",
+            "It manages distributed execution",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Why is data marshalling required in distributed systems?",
+          choices: [
+            "To increase CPU speed",
+            "To serialize heterogeneous data so it can be sent across nodes",
+            "To manage local memory",
+            "To guarantee synchronous execution",
+          ],
+          correct: 1,
+        },
+        {
+          q: "What is the primary motivation for using overlay networks?",
+          choices: [
+            "Faster local computation",
+            "Hardware abstraction",
+            "Memory sharing",
+            "Custom communication semantics above IP for routing and application purposes",
+          ],
+          correct: 3,
+        },
+        {
+          q: "What is the main idea of resource sharing on the Internet?",
+          choices: [
+            "Local-only resource use",
+            "Dedicated hardware for each user",
+            "Multiple users can access shared compute, storage, data, software, and network resources",
+            "Peer-to-peer file sharing only",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Which of the following is NOT a type of shared resource?",
+          choices: [
+            "Compute",
+            "Storage",
+            "Network",
+            "Proprietary CPU registers",
+          ],
+          correct: 3,
+        },
+        {
+          q: "How is compute power shared in cloud systems?",
+          choices: [
+            "Users submit jobs to brokers that dispatch tasks to available nodes",
+            "Each user owns a dedicated CPU",
+            "Only one node executes all tasks",
+            "Jobs run locally without scheduling",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Which protocol allows a client to access a remote filesystem like local?",
+          choices: ["HTTP", "NFS", "SMTP", "FTP"],
+          correct: 1,
+        },
+        {
+          q: "Which example illustrates data sharing over the Internet?",
+          choices: [
+            "Local spreadsheet only",
+            "CPU scheduling",
+            "Memory mapping",
+            "Public datasets like Kaggle or NASA datasets",
+          ],
+          correct: 3,
+        },
+        {
+          q: "What is an example of software resource sharing?",
+          choices: [
+            "Local installation only",
+            "SaaS applications like Google Docs",
+            "CPU-bound jobs",
+            "Remote memory access",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which technology represents shared network resources?",
+          choices: [
+            "USB connection",
+            "Local Ethernet",
+            "CDN and BGP peering",
+            "CPU clusters",
+          ],
+          correct: 2,
+        },
+        {
+          q: "What is a limitation of the client-server architecture?",
+          choices: [
+            "Single point of failure",
+            "Unlimited scalability",
+            "No security concerns",
+            "Peer-to-peer communication",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Which is a key advantage of P2P architectures?",
+          choices: [
+            "Centralized control",
+            "High fault tolerance and no single point of failure",
+            "Single queue scheduling",
+            "Fixed resources",
+          ],
+          correct: 1,
+        },
+        {
+          q: "What problem does a distributed hash table solve in P2P systems?",
+          choices: [
+            "Centralized resource scheduling",
+            "Synchronous execution",
+            "Efficient decentralized file/resource lookup",
+            "Hardware allocation",
+          ],
+          correct: 2,
+        },
+        {
+          q: "What is the main feature of hybrid architectures?",
+          choices: [
+            "Only client-server",
+            "Only P2P",
+            "Single node execution",
+            "Combines client-server coordination with P2P data transfer",
+          ],
+          correct: 3,
+        },
+        {
+          q: "What is a key property of NFSv3?",
+          choices: [
+            "Stateful protocol",
+            "Requires proprietary drivers",
+            "Stateless, simplifying client retry handling",
+            "Only works on Windows",
+          ],
+          correct: 2,
+        },
+        {
+          q: "What built-in security feature does SMB3 provide?",
+          choices: [
+            "No encryption",
+            "Encryption for secure file transfer",
+            "Only user authentication",
+            "Open access",
+          ],
+          correct: 1,
+        },
+        {
+          q: "In BitTorrent, what role does the tracker play?",
+          choices: [
+            "Coordinates peer file sharing and distribution",
+            "Stores all data centrally",
+            "Performs local computation",
+            "Encrypts all traffic",
+          ],
+          correct: 0,
+        },
+        {
+          q: "How does HDFS ensure fault tolerance?",
+          choices: [
+            "Single copy storage",
+            "Encrypts files",
+            "Uses client-server only",
+            "Replicates each block across multiple nodes",
+          ],
+          correct: 3,
+        },
+        {
+          q: "What is Grid Computing?",
+          choices: [
+            "Single-server computing",
+            "Cloud-based service only",
+            "Coordinated use of geographically distributed, heterogeneous resources",
+            "Local execution on one machine",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Which characteristic differentiates Grid from Cloud Computing?",
+          choices: [
+            "Multi-domain ownership of resources",
+            "Centralized VMs",
+            "Pay-per-use",
+            "Managed services",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Who coined the term 'The Grid'?",
+          choices: [
+            "Carl Kesselman alone",
+            "Ian Foster & Carl Kesselman",
+            "NASA team",
+            "Google Cloud team",
+          ],
+          correct: 1,
+        },
+        {
+          q: "How many layers are defined in OGSA?",
+          choices: ["3", "4", "6", "5"],
+          correct: 3,
+        },
+        {
+          q: "Which resources are included in the Fabric Layer?",
+          choices: [
+            "Web portals",
+            "CPUs, GPUs, storage, instruments, network links",
+            "Brokers",
+            "Workflow engines",
+          ],
+          correct: 1,
+        },
+        {
+          q: "What is a key role of the Connectivity Layer?",
+          choices: [
+            "User-facing tools",
+            "Scheduling jobs",
+            "Secure communication and authentication across domains",
+            "Resource replication",
+          ],
+          correct: 2,
+        },
+        {
+          q: "Which service manages job submission to a single resource?",
+          choices: ["GRAM", "MDS", "GridFTP", "Portal API"],
+          correct: 0,
+        },
+        {
+          q: "Which function does the Collective Layer perform?",
+          choices: [
+            "Local execution",
+            "Multi-resource coordination, discovery, brokering, co-allocation",
+            "CPU scheduling",
+            "File transfer",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Who interacts directly with the Application Layer?",
+          choices: [
+            "Network administrators",
+            "Middleware components",
+            "End-users and scientists via portals/APIs",
+            "Local schedulers",
+          ],
+          correct: 2,
+        },
+        {
+          q: "What is the primary purpose of Grid Middleware?",
+          choices: [
+            "Manage CPUs only",
+            "Provide storage only",
+            "Perform monitoring only",
+            "Implement OGSA layers: jobs, data transfer, security, discovery",
+          ],
+          correct: 3,
+        },
+        {
+          q: "Which component of Globus handles secure data transfer?",
+          choices: ["GRAM", "MDS", "GridFTP", "Portal"],
+          correct: 2,
+        },
+        {
+          q: "Which local scheduler can HTCondor integrate with?",
+          choices: ["SLURM only", "PBS/Condor queues", "GridFTP", "BOINC"],
+          correct: 1,
+        },
+        {
+          q: "What type of credential does GSI use for authentication?",
+          choices: [
+            "X.509 certificate",
+            "Password only",
+            "Kerberos token",
+            "Local account",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What is the purpose of GridFTP in data management?",
+          choices: [
+            "CPU scheduling",
+            "High-performance parallel and partial file transfers across WANs",
+            "Local computation",
+            "User authentication",
+          ],
+          correct: 1,
+        },
+        {
+          q: "Which Grid system processed LHC data at CERN?",
+          choices: ["Folding@home", "SETI@home", "OSG", "WLCG"],
+          correct: 3,
+        },
+      ];
+
+      // --------------------------------------------------------------
+      // PART 2: True/False (90 statements from provided TF list)
+      // --------------------------------------------------------------
+      const tfStatements = [
+        "Internet Computing focuses on the user interface.",
+        "Centralized systems have a single point of failure.",
+        "Client-Server model does not allow system expansion easily.",
+        "Distributed Computing allows resource sharing among multiple computers.",
+        "HTTP is a protocol in the Transport Layer.",
+        "Each HTTP request is independent of previous requests.",
+        "Web as Middleware can hide system differences.",
+        "Scalability is not a challenge in Internet Computing.",
+        "Service-Oriented paradigm allows interaction between services over the Internet.",
+        "Client-Server model cannot support multiple clients.",
+        "Resource Sharing paradigm includes only data sharing.",
+        "Stateless communication means the client always waits for a response.",
+        "HTTP became popular because it is simple and firewall-friendly.",
+        "Distributed Systems operate only locally, not globally.",
+        "Internet Computing focuses on service interaction, not implementation.",
+        "The Web only facilitates communication between users, not systems.",
+        "Distributed systems share a global clock.",
+        "Latency and packet loss are examples of network unreliability.",
+        "TCP provides message boundaries automatically.",
+        "The Web protocol stack runs on top of TCP/IP.",
+        "DNS decouples human-readable names from IP addresses.",
+        "A URL can exist without specifying an access mechanism.",
+        "HTTP is a stateless protocol.",
+        "TCP provides semantics for read/write operations.",
+        "Servers initiate requests in the classic Client–Server model.",
+        "Stateless design simplifies horizontal scaling.",
+        "Loose coupling requires clients to know server internals.",
+        "Resources are identified by URI in resource-oriented design.",
+        "POST is used to update a resource completely.",
+        "A 4xx HTTP code indicates a client-side error.",
+        "Internet Computing introduces execution over unreliable and distributed nodes.",
+        "Traditional systems assumed globally consistent execution order.",
+        "In Internet systems, all machines share the same memory.",
+        "Every machine in Internet Computing relies only on its local clock.",
+        "Slow network responses are indistinguishable from failures.",
+        "Internet systems assume all nodes fail simultaneously.",
+        "Blocking calls limit scalability in distributed systems.",
+        "Remote Procedure Calls may hide network uncertainty.",
+        "Network communication dominates the cost in Internet-scale systems.",
+        "Idempotency ensures safe retries in unreliable networks.",
+        "Internet Computing focuses more on message exchange than remote execution.",
+        "Messages are always delivered exactly once in Internet systems.",
+        "Avoiding coordination reduces scalability costs.",
+        "Internet Computing uses vertical scaling predominantly.",
+        "Stateless interactions simplify horizontal scaling.",
+        "Distributed computing splits a single computation across independent nodes.",
+        "In distributed execution, control flow is implicit.",
+        "Distributed computing distributes machines rather than responsibility.",
+        "Remote interactions are asynchronous and failure-prone.",
+        "Losing implicit guarantees requires correctness via explicit contracts.",
+        "Every distributed abstraction relies on IPC semantics.",
+        "Communication in distributed systems is visible in the execution path.",
+        "IPC mechanism properties are just optimizations.",
+        "Timeouts define how long a process waits before uncertainty is assumed.",
+        "TCP and UDP provide generic communication primitives, not application semantics.",
+        "A socket represents an endpoint identified by IP and port.",
+        "UDP guarantees message delivery and ordering.",
+        "TCP delivers a reliable, ordered byte stream but not message boundaries.",
+        "Data marshalling handles heterogeneity in distributed systems.",
+        "Overlay networks implement custom communication semantics above IP.",
+        "Resource sharing allows multiple users to access resources without local ownership.",
+        "Compute, storage, data, software, and network are five types of shared resources.",
+        "Users must own the physical CPU to run tasks remotely on the cloud.",
+        "NFS allows clients to access remote storage as if it were local.",
+        "Public datasets like Kaggle or NASA are examples of data sharing.",
+        "SaaS applications are an example of software resource sharing.",
+        "BGP peering allows ISPs to share routing tables globally.",
+        "Client-server systems scale efficiently as users increase.",
+        "P2P architectures have high fault tolerance and no single point of failure.",
+        "Distributed hash tables provide centralized file indexing in P2P networks.",
+        "Hybrid architectures combine client-server coordination with P2P data transfer.",
+        "NFSv3 is stateless, simplifying client retry handling.",
+        "SMB3 supports encryption for secure file transfer.",
+        "In BitTorrent, each peer acts only as a client.",
+        "HDFS replicates each block across multiple nodes for fault tolerance.",
+        "Grid Computing coordinates geographically distributed, heterogeneous resources.",
+        "Cloud and Grid Computing are equivalent in ownership and control.",
+        "SETI@home was one of the first large-scale Grid systems.",
+        "OGSA defines a standard 5-layer model for Grid systems.",
+        "Fabric Layer resources include CPUs, storage, instruments, and network links.",
+        "Connectivity Layer ensures communication and security across administrative domains.",
+        "The Resource Layer manages multiple resources across sites simultaneously.",
+        "The Collective Layer performs resource discovery and co-allocation.",
+        "Users interact directly with Fabric Layer resources in Grid Computing.",
+        "Middleware implements OGSA layers in practice, handling jobs, data, security, and discovery.",
+        "GRAM5 handles job execution in Globus Toolkit.",
+        "PBS and HTCondor are examples of local schedulers integrated with Grid Middleware.",
+        "GSI uses X.509 certificates for authentication.",
+        "GridFTP allows high-performance, parallel, and partial file transfers across WANs.",
+        "Folding@home uses volunteer GPUs for scientific computations.",
+      ];
+
+      const tfAnswers = [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+      ];
+
+      function renderMCQ(containerId, questions) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = "";
+        questions.forEach((item, idx) => {
+          const qNumber = idx + 1;
+          const box = document.createElement("div");
+          box.className = "question-box";
+          let choicesHtml = "";
+          const letters = ["A", "B", "C", "D"];
+          item.choices.forEach((choice, cidx) => {
+            choicesHtml += `<div class="choice" data-choice-index="${cidx}"><span class="choice-letter">${letters[cidx]}</span><span class="choice-text">${escapeHtml(choice)}</span></div>`;
+          });
+          box.innerHTML = `<div class="question-text"><span class="q-num">${qNumber}</span><span>${escapeHtml(item.q)}</span></div><div class="choices-area" id="choices-mid-${idx}">${choicesHtml}</div>`;
+          container.appendChild(box);
+          const choiceDivs = box.querySelectorAll(".choice");
+          const correctIdx = item.correct;
+          choiceDivs.forEach((el) => {
+            el.addEventListener("click", (e) => {
+              if (box.classList.contains("question-answered")) return;
+              const selected = parseInt(el.getAttribute("data-choice-index"));
+              choiceDivs.forEach((ch, i) => {
+                if (i === correctIdx) ch.classList.add("choice-correct");
+              });
+              if (selected === correctIdx) el.classList.add("choice-correct");
+              else el.classList.add("choice-wrong");
+              box.classList.add("question-answered");
+            });
+          });
+        });
+      }
+
+      function renderTF(containerId, statements, answers) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = "";
+        statements.forEach((stmt, idx) => {
+          const qNumber = idx + 1;
+          const box = document.createElement("div");
+          box.className = "question-box";
+          const isCorrectAnswer = answers[idx]; // true=True, false=False
+          box.innerHTML = `
+                <div class="question-text"><span class="q-num">${qNumber}</span><span>${escapeHtml(stmt)}</span></div>
+                <div class="choices-area" style="gap:0.8rem;">
+                    <div class="tf-choice" data-value="true">✅ True</div>
+                    <div class="tf-choice" data-value="false">❌ False</div>
+                </div>
+            `;
+          container.appendChild(box);
+          const trueChoice = box.querySelector('.tf-choice[data-value="true"]');
+          const falseChoice = box.querySelector(
+            '.tf-choice[data-value="false"]',
+          );
+          const mark = (selectedVal) => {
+            if (box.classList.contains("question-answered")) return;
+            // highlight correct one
+            if (isCorrectAnswer) trueChoice.classList.add("tf-correct");
+            else falseChoice.classList.add("tf-correct");
+            if (
+              (selectedVal === "true" && isCorrectAnswer) ||
+              (selectedVal === "false" && !isCorrectAnswer)
+            ) {
+              // user clicked correct
+              if (selectedVal === "true")
+                trueChoice.classList.add("tf-correct");
+              else falseChoice.classList.add("tf-correct");
+            } else {
+              if (selectedVal === "true") trueChoice.classList.add("tf-wrong");
+              else falseChoice.classList.add("tf-wrong");
+            }
+            box.classList.add("question-answered");
+          };
+          trueChoice.addEventListener("click", () => mark("true"));
+          falseChoice.addEventListener("click", () => mark("false"));
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>]/g, (m) =>
+          m === "&" ? "&amp;" : m === "<" ? "&lt;" : "&gt;",
+        );
+      }
+
+      renderMCQ("midterm-mcq", midtermQuestions);
+      renderTF("truefalse-mcq", tfStatements, tfAnswers);
+    </script>
+  </body>
+</html>
