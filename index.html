@@ -202,6 +202,20 @@
         align-items: center;
         gap: 6px;
       }
+      .signature-corner {
+        position: fixed;
+        bottom: 18px;
+        right: 22px;
+        font-size: 0.95rem;
+        font-family: "Playfair Display", "Georgia", "Times New Roman", serif;
+        font-style: italic;
+        font-weight: 500;
+        color: #8ba0bc;
+        letter-spacing: 0.5px;
+        pointer-events: none;
+        z-index: 1000;
+        transition: all 0.2s ease;
+      }
 
       .feedback-status {
         font-size: 0.7rem;
@@ -227,6 +241,28 @@
         color: #4a627a;
         border-top: 1px solid #cbdcec;
       }
+
+      .footer-note {
+        text-align: center;
+        margin-top: 40px;
+        padding: 20px 0;
+
+        font-family: "Amiri", "Cairo", serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        font-style: italic;
+
+        color: #2563eb;
+        background: linear-gradient(90deg, #2563eb, #7c3aed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+
+        letter-spacing: 1px;
+        line-height: 1.8;
+
+        text-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+      }
     </style>
   </head>
   <body>
@@ -237,10 +273,6 @@
           120 exam-focused MCQs · Click on any answer choice — instant feedback
           (green = correct, red = incorrect)
         </p>
-        <div class="stats">
-          📚 4 lectures · 30 questions each · NIST · Virtualization · Serverless
-          · SOAP/REST
-        </div>
       </div>
 
       <!-- LECTURE 1 (Week 7) Cloud Computing I -->
@@ -292,11 +324,9 @@
         </div>
         <div class="mcq-grid" id="week10-mcq"></div>
       </div>
-      <footer>
-        ✅ Click any choice: correct answer turns
-        <span style="color: #2b9348; font-weight: bold">green</span> & incorrect
-        turns <span style="color: #dc2626; font-weight: bold">red</span> +
-        correct option auto-highlighted.
+      <footer class="footer-note">
+        Best Wishes for Your Exam — May Your Hard Work Bring You Great Success,
+        Insha'Allah.
       </footer>
     </div>
 
@@ -1368,5 +1398,6 @@
       renderLecture("week9-mcq", week9);
       renderLecture("week10-mcq", week10);
     </script>
+    <div class="signature-corner">ghnnam</div>
   </body>
 </html>
